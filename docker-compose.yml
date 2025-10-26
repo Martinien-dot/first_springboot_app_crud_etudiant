@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres-crud-etudiant
+    environment:
+      POSTGRES_DB: crud_etudiant1_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mot_de_passe
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - etudiant-network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin-crud-etudiant
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "8081:80"
+    networks:
+      - etudiant-network
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  etudiant-network:
+    driver: bridge
